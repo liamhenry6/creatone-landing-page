@@ -30,10 +30,10 @@
     nav.scrolled { background: rgba(7,7,7,.93); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-bottom-color: var(--border); }
     .nav-logo { font-family: var(--font-display); font-size: 21px; letter-spacing: .14em; color: var(--text); }
     .nav-links { display: flex; align-items: center; gap: 40px; list-style: none; }
-    .nav-links a { font-size: 10.5px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; color: var(--text); transition: color .2s; }
-    .nav-links a:hover { color: rgba(240,236,230,.65); }
-    .nav-apply { font-size: 10.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--bg) !important; background: var(--text); padding: 11px 24px; transition: background .2s; }
-    .nav-apply:hover { background: #c8c4be; }
+    .nav-links a { font-size: 10.5px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; color: #000; transition: color .2s; }
+    .nav-links a:hover { color: #333; }
+    .nav-apply { font-size: 10.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--text) !important; background: #000; padding: 11px 24px; transition: background .2s; }
+    .nav-apply:hover { background: #222; }
 
     /* ── HERO ── */
     .hero { position: relative; height: 100svh; min-height: 640px; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 48px 64px; overflow: hidden; }
@@ -50,7 +50,7 @@
     }
 
     /* Boy 1 photo — right panel */
-    .hero-right-photo { position: absolute; top: 0; right: 0; bottom: 0; width: 44%; z-index: 1; overflow: hidden; }
+    .hero-right-photo { position: absolute; top: 0; right: 0; bottom: 0; width: 44%; z-index: 1; overflow: hidden; background: var(--bg); }
     .hero-right-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(.88) contrast(1.05); }
     /* Fade left edge into dark bg */
     .hero-right-fade { position: absolute; inset: 0; background: linear-gradient(to right, var(--bg) 0%, rgba(7,7,7,.6) 20%, rgba(7,7,7,.15) 45%, rgba(7,7,7,0) 65%); pointer-events: none; }
@@ -71,8 +71,8 @@
     .dual-photo { display: grid; grid-template-columns: 3fr 2fr; gap: 3px; height: 74vh; }
     .dual-half { position: relative; overflow: hidden; }
     .dual-half img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .dual-half--office img { object-position: center; filter: brightness(.55) contrast(1.15) saturate(.65); }
-    .dual-half--portrait img { object-position: center 18%; filter: brightness(.78) contrast(1.14); }
+    .dual-half--office img { object-position: center; filter: brightness(.92) contrast(1.02) saturate(.5) hue-rotate(15deg); }
+    .dual-half--portrait img { object-position: center 18%; }
     /* scrim on both */
     .dual-half::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(7,7,7,.45) 0%, rgba(7,7,7,0) 30%, rgba(7,7,7,0) 70%, rgba(7,7,7,.6) 100%); pointer-events: none; }
 
@@ -84,7 +84,7 @@
     /* ── ABOUT ── */
     .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 0; min-height: 80vh; align-items: stretch; }
     .about-photo-panel { position: relative; overflow: hidden; min-height: 640px; }
-    .about-portrait-main { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: brightness(.88) contrast(1.12); transition: transform .8s cubic-bezier(.16,1,.3,1); }
+    .about-portrait-main { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform .8s cubic-bezier(.16,1,.3,1); }
     .about-photo-panel:hover .about-portrait-main { transform: scale(1.03); }
     .about-photo-caption { position: absolute; bottom: 24px; left: 24px; z-index: 2; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: rgba(240,236,230,.28); }
     .about-text-panel { padding: 88px 64px 88px 72px; display: flex; flex-direction: column; justify-content: center; }
@@ -106,15 +106,15 @@
     /* MAI split */
     .mai-split { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; }
     .mai-split-half { position: relative; overflow: hidden; }
-    .mai-split-half img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(.46) contrast(1.2) grayscale(.1); transition: transform .9s cubic-bezier(.16,1,.3,1), filter .9s cubic-bezier(.16,1,.3,1); }
-    .work-card:hover .mai-split-half img { transform: scale(1.05); filter: brightness(.56) contrast(1.15) grayscale(.05); }
+    .mai-split-half img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .9s cubic-bezier(.16,1,.3,1); }
+    .work-card:hover .mai-split-half img { transform: scale(1.05); }
     .mai-split-half:first-child::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 2px; background: var(--bg); z-index: 2; }
     .card-mai-ghost { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: clamp(140px,22vw,340px); letter-spacing: .04em; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.08); pointer-events: none; user-select: none; transition: transform .9s cubic-bezier(.16,1,.3,1); }
     .work-card:hover .card-mai-ghost { transform: scale(1.02); }
     /* Card photo */
-    .card-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(.5) contrast(1.1) saturate(.75); transition: transform .9s cubic-bezier(.16,1,.3,1), filter .9s cubic-bezier(.16,1,.3,1); }
+    .card-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .9s cubic-bezier(.16,1,.3,1); }
     .card-photo--product { filter: brightness(.62) contrast(1.05) saturate(.9); }
-    .work-card:hover .card-photo { transform: scale(1.06); filter: brightness(.6) contrast(1.05) saturate(.8); }
+    .work-card:hover .card-photo { transform: scale(1.06); }
     .work-card:hover .card-photo--product { transform: scale(1.04); filter: brightness(.72) contrast(1.02) saturate(.95); }
     .card-overlay { position: absolute; inset: 0; z-index: 3; background: linear-gradient(to top, rgba(0,0,0,.92) 0%, rgba(0,0,0,.42) 40%, rgba(0,0,0,.08) 70%, transparent 100%); pointer-events: none; }
     .card-content { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; justify-content: flex-end; padding: 36px 40px; }
@@ -236,18 +236,13 @@
 
   <!-- HERO -->
   <div class="hero" id="hero">
-    <!-- Dark background: LED grid silhouette -->
-    <img class="hero-bg-img" src="photos/IMG_0872.JPG" alt="" id="heroBgImg" />
-    <div class="hero-overlay"></div>
 
     <!-- Boy 1 — right side photo panel -->
     <div class="hero-right-photo">
-      <img src="photos/boy1.png" alt="" />
+      <img src="photos/IMG_0871.JPG" alt="" />
       <div class="hero-right-fade"></div>
     </div>
 
-    <div class="hero-ghost" aria-hidden="true">HNRY</div>
-    <div class="hero-location">Austin, TX — 2026</div>
 
     <div class="hero-content">
       <p class="hero-eyebrow reveal">Brand &amp; Creative Consultancy</p>
@@ -260,7 +255,7 @@
   <!-- DUAL PHOTO — office with Ant chairs + Liam portrait -->
   <div class="dual-photo reveal-fade">
     <div class="dual-half dual-half--office">
-      <img src="photos/the best studio.JPG" alt="" />
+      <img src="photos/studio 54.png" alt="" />
     </div>
     <div class="dual-half dual-half--portrait">
       <img src="photos/IMG_7150.JPG" alt="" />
@@ -310,7 +305,6 @@
         <div class="card-content">
           <div class="card-arrow">↗</div>
           <div class="card-meta">
-            <div class="card-index">01 / 03</div>
             <div class="card-title">MAI Pilates</div>
             <div class="card-tags">Co-Founder &nbsp;·&nbsp; Brand Strategy &nbsp;·&nbsp; Creative Direction &nbsp;·&nbsp; Product Development &nbsp;·&nbsp; Austin, TX</div>
           </div>
@@ -324,7 +318,6 @@
         <div class="card-content">
           <div class="card-arrow">↗</div>
           <div class="card-meta">
-            <div class="card-index">02 / 02</div>
             <div class="card-title">Creatone</div>
             <div class="card-tags">Founder &nbsp;·&nbsp; Product Positioning</div>
           </div>
